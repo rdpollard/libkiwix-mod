@@ -6,6 +6,8 @@ The following phases are recommendations for subsequent authorization.
 
 ## 1. Native appearance for the application
 
+[Implementation design](APPEARANCE.md)
+
 Build a vertical slice around the library and article viewer chrome.
 Introduce a small shared theme stylesheet and preference handling for
 Light, Dark, and System. Default to System and follow OS changes while
