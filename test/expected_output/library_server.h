@@ -62,14 +62,15 @@ ExpectedOutputRegistry::ExpectedOutputRegistry()
   "    <title>Welcome to Kiwix Server</title>\n" \
   "    <link\n" \
   "      type=\"text/css\"\n" \
-  "      href=\"/ROOT%23%3F/skin/kiwix.css?cacheid=b4e29e64\"\n" \
+  "      href=\"/ROOT%23%3F/skin/kiwix.css?cacheid=c5c66086\"\n" \
   "      rel=\"Stylesheet\"\n" \
   "    />\n" \
   "    <link\n" \
   "      type=\"text/css\"\n" \
-  "      href=\"/ROOT%23%3F/skin/index.css?cacheid=2693d68c\"\n" \
+  "      href=\"/ROOT%23%3F/skin/index.css?cacheid=1c8dfcd0\"\n" \
   "      rel=\"Stylesheet\"\n" \
   "    />\n" \
+  "    <link rel=\"stylesheet\" href=\"/ROOT%23%3F/skin/theme.css?cacheid=aeb43b9e\">\n" \
   "    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/ROOT%23%3F/skin/favicon/apple-touch-icon.png?cacheid=f86f8df3\">\n" \
   "    <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/ROOT%23%3F/skin/favicon/favicon-32x32.png?cacheid=79ded625\">\n" \
   "    <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"/ROOT%23%3F/skin/favicon/favicon-16x16.png?cacheid=a986fedc\">\n" \
@@ -78,7 +79,6 @@ ExpectedOutputRegistry::ExpectedOutputRegistry()
   "    <link rel=\"shortcut icon\" href=\"/ROOT%23%3F/skin/favicon/favicon.ico?cacheid=92663314\">\n" \
   "    <meta name=\"msapplication-TileColor\" content=\"#da532c\">\n" \
   "    <meta name=\"msapplication-config\" content=\"/ROOT%23%3F/skin/favicon/browserconfig.xml?cacheid=f29a7c4a\">\n" \
-  "    <meta name=\"theme-color\" content=\"#ffffff\">\n" \
   "    <style>\n" \
   "      @font-face {\n" \
   "        font-family: \"poppins\";\n" \
@@ -288,14 +288,24 @@ ExpectedOutputRegistry::ExpectedOutputRegistry()
   "    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n" \
   "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n" \
   "    <title>Download book</title>\n" \
-  "</head>\n" \
   "<style>\n" \
+  "    @media screen {\n" \
+  "        :root { color-scheme: light dark; }\n" \
+  "        body {\n" \
+  "            background: light-dark(#fff, #141922);\n" \
+  "            color: light-dark(#202124, #f2f5fa);\n" \
+  "        }\n" \
+  "        a:link { color: light-dark(#0044cc, #8cc8ff); }\n" \
+  "        a:visited { color: light-dark(#663399, #cfb6ff); }\n" \
+  "    }\n" \
+  "\n" \
   "    .downloadLinksTitle {\n" \
   "        text-align: center;\n" \
   "        font-size: 32px;\n" \
   "        margin-bottom: 8px;\n" \
   "    }\n" \
   "</style>\n" \
+  "</head>\n" \
   "<body>\n" \
   "    <div class=\"downloadLinksTitle\">\n" \
   "        Download links for <b><i>Ray (uncategorized) Charles</i></b>\n" \
@@ -320,14 +330,24 @@ ExpectedOutputRegistry::ExpectedOutputRegistry()
   "    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n" \
   "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n" \
   "    <title>Download book</title>\n" \
-  "</head>\n" \
   "<style>\n" \
+  "    @media screen {\n" \
+  "        :root { color-scheme: light dark; }\n" \
+  "        body {\n" \
+  "            background: light-dark(#fff, #141922);\n" \
+  "            color: light-dark(#202124, #f2f5fa);\n" \
+  "        }\n" \
+  "        a:link { color: light-dark(#0044cc, #8cc8ff); }\n" \
+  "        a:visited { color: light-dark(#663399, #cfb6ff); }\n" \
+  "    }\n" \
+  "\n" \
   "    .downloadLinksTitle {\n" \
   "        text-align: center;\n" \
   "        font-size: 32px;\n" \
   "        margin-bottom: 8px;\n" \
   "    }\n" \
   "</style>\n" \
+  "</head>\n" \
   "<body>\n" \
   "    <div class=\"downloadLinksTitle\">\n" \
   "        Download links for <b><i>Ray Charles</i></b>\n" \

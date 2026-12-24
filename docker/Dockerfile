@@ -21,30 +21,39 @@ ENV PKG_CONFIG_PATH=/opt/kiwix/lib/pkgconfig
 ENV LD_LIBRARY_PATH=/opt/kiwix/lib
 ARG BUILD_JOBS=2
 RUN --network=none --mount=type=bind,source=.,target=/src \
+    --mount=type=cache,id=libkiwix-uat-debian13-amd64,target=/work/objects,sharing=locked \
     set -eu; \
+    setup() { \
+      build_dir=$1; shift; \
+      if [ -f "$build_dir/meson-private/coredata.dat" ]; then \
+        meson setup --reconfigure --clearcache "$build_dir" "$@"; \
+      else \
+        meson setup "$build_dir" "$@"; \
+      fi; \
+    }; \
     mkdir libzim kiwix-tools; \
     tar -xzf libzim.tar.gz --strip-components=1 -C libzim; \
     tar -xzf kiwix-tools.tar.gz --strip-components=1 -C kiwix-tools; \
-    meson setup --wrap-mode=nodownload --buildtype=release --prefix=/opt/kiwix --libdir=lib \
-      -Dstrip=true -Dtests=false -Dexamples=false -Dwith_xapian=true build-zim libzim; \
-    meson compile -C build-zim -j "$BUILD_JOBS"; \
-    meson install -C build-zim --no-rebuild; \
-    meson setup --wrap-mode=nodownload --buildtype=release --prefix=/opt/kiwix --libdir=lib \
-      -Dstrip=true -Dcpp_args=-Wno-error=deprecated-declarations build-kiwix /src; \
-    meson compile -C build-kiwix -j "$BUILD_JOBS"; \
-    meson test -C build-kiwix --no-rebuild --num-processes 1 --print-errorlogs; \
-    meson install -C build-kiwix --no-rebuild; \
-    meson setup --wrap-mode=nodownload --buildtype=release --prefix=/opt/kiwix --libdir=lib \
-      -Dstrip=true build-tools kiwix-tools; \
-    meson compile -C build-tools -j "$BUILD_JOBS"; \
-    meson install -C build-tools --no-rebuild; \
+    setup objects/build-zim libzim --wrap-mode=nodownload --buildtype=release --prefix=/opt/kiwix --libdir=lib \
+      -Dstrip=true -Dtests=false -Dexamples=false -Dwith_xapian=true; \
+    meson compile -C objects/build-zim -j "$BUILD_JOBS"; \
+    meson install -C objects/build-zim --no-rebuild; \
+    setup objects/build-kiwix /src --wrap-mode=nodownload --buildtype=release --prefix=/opt/kiwix --libdir=lib \
+      -Dstrip=true -Dcpp_args=-Wno-error=deprecated-declarations; \
+    meson compile -C objects/build-kiwix -j "$BUILD_JOBS"; \
+    meson test -C objects/build-kiwix --no-rebuild --num-processes 1 --print-errorlogs --max-lines 1000; \
+    meson install -C objects/build-kiwix --no-rebuild; \
+    setup objects/build-tools kiwix-tools --wrap-mode=nodownload --buildtype=release --prefix=/opt/kiwix --libdir=lib \
+      -Dstrip=true; \
+    meson compile -C objects/build-tools -j "$BUILD_JOBS"; \
+    meson install -C objects/build-tools --no-rebuild; \
     mkdir -p /runtime/usr/local/bin /runtime/opt/kiwix/lib /runtime/usr/share/licenses/kiwix; \
     cp /opt/kiwix/bin/kiwix-serve /runtime/usr/local/bin/; \
     cp -a /opt/kiwix/lib/libkiwix.so.15* /opt/kiwix/lib/libzim.so.9* /runtime/opt/kiwix/lib/; \
     cp /src/COPYING /runtime/usr/share/licenses/kiwix/libkiwix.txt; \
     cp kiwix-tools/COPYING /runtime/usr/share/licenses/kiwix/kiwix-tools.txt; \
     cp libzim/COPYING /runtime/usr/share/licenses/kiwix/libzim.txt; \
-    rm -rf build-zim build-kiwix build-tools libzim kiwix-tools /opt/kiwix
+    rm -rf libzim kiwix-tools /opt/kiwix
 
 FROM ${DEBIAN_BASE} AS runtime
 RUN --mount=type=bind,source=docker/apt-install.sh,target=/run/apt-install.sh \

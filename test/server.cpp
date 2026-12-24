@@ -85,6 +85,8 @@ const ResourceCollection resources200Compressible{
   { STATIC_CONTENT,  "/ROOT%23%3F/skin/kiwix.css?cacheid=c5c66086" },
   { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/mustache.min.js" },
   { STATIC_CONTENT,  "/ROOT%23%3F/skin/mustache.min.js?cacheid=bd23c4fb" },
+  { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/search_results.css" },
+  { STATIC_CONTENT,  "/ROOT%23%3F/skin/search_results.css?cacheid=e13ab13c" },
   { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/taskbar.css" },
   { STATIC_CONTENT,  "/ROOT%23%3F/skin/taskbar.css?cacheid=ee48dee0" },
   { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/theme.js" },
@@ -178,8 +180,6 @@ const ResourceCollection resources200Uncompressible{
   { STATIC_CONTENT,  "/ROOT%23%3F/skin/polyfills.js?cacheid=a0e0343d" },
   { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/search-icon.svg" },
   { STATIC_CONTENT,  "/ROOT%23%3F/skin/search-icon.svg?cacheid=b10ae7ed" },
-  { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/search_results.css" },
-  { STATIC_CONTENT,  "/ROOT%23%3F/skin/search_results.css?cacheid=e13ab13c" },
   { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/print.css" },
   { STATIC_CONTENT,  "/ROOT%23%3F/skin/print.css?cacheid=65b1c1d2" },
 
