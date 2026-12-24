@@ -76,7 +76,7 @@ const ResourceCollection resources200Compressible{
   { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/index.css" },
   { STATIC_CONTENT,  "/ROOT%23%3F/skin/index.css?cacheid=1c8dfcd0" },
   { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/index.js" },
-  { STATIC_CONTENT,  "/ROOT%23%3F/skin/index.js?cacheid=d0a0a4e4" },
+  { STATIC_CONTENT,  "/ROOT%23%3F/skin/index.js?cacheid=8dafe789" },
   { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/iso6391To3.js" },
   { STATIC_CONTENT,  "/ROOT%23%3F/skin/iso6391To3.js?cacheid=ecde2bb3" },
   { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/isotope.pkgd.min.js" },
@@ -90,7 +90,7 @@ const ResourceCollection resources200Compressible{
   { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/theme.js" },
   { STATIC_CONTENT,  "/ROOT%23%3F/skin/theme.js?cacheid=bcf280d6" },
   { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/theme.css" },
-  { STATIC_CONTENT,  "/ROOT%23%3F/skin/theme.css?cacheid=adb96731" },
+  { STATIC_CONTENT,  "/ROOT%23%3F/skin/theme.css?cacheid=aeb43b9e" },
   { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/viewer.js" },
   { STATIC_CONTENT,  "/ROOT%23%3F/skin/viewer.js?cacheid=e386fb15" },
   { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/fonts/Poppins.ttf" },
@@ -365,7 +365,7 @@ TEST_F(ServerTest, CacheIdsOfStaticResources)
 R"EXPECTEDRESULT(    <script src="/ROOT%23%3F/skin/theme.js?cacheid=bcf280d6"></script>
       href="/ROOT%23%3F/skin/kiwix.css?cacheid=c5c66086"
       href="/ROOT%23%3F/skin/index.css?cacheid=1c8dfcd0"
-    <link rel="stylesheet" href="/ROOT%23%3F/skin/theme.css?cacheid=adb96731">
+    <link rel="stylesheet" href="/ROOT%23%3F/skin/theme.css?cacheid=aeb43b9e">
     <link rel="apple-touch-icon" sizes="180x180" href="/ROOT%23%3F/skin/favicon/apple-touch-icon.png?cacheid=f86f8df3">
     <link rel="icon" type="image/png" sizes="32x32" href="/ROOT%23%3F/skin/favicon/favicon-32x32.png?cacheid=79ded625">
     <link rel="icon" type="image/png" sizes="16x16" href="/ROOT%23%3F/skin/favicon/favicon-16x16.png?cacheid=a986fedc">
@@ -378,7 +378,7 @@ R"EXPECTEDRESULT(    <script src="/ROOT%23%3F/skin/theme.js?cacheid=bcf280d6"></
     <script type="text/javascript" src="/ROOT%23%3F/skin/languages.js?cacheid=96e6ab18" defer></script>
     <script src="/ROOT%23%3F/skin/isotope.pkgd.min.js?cacheid=2e48d392" defer></script>
     <script src="/ROOT%23%3F/skin/iso6391To3.js?cacheid=ecde2bb3"></script>
-    <script type="text/javascript" src="/ROOT%23%3F/skin/index.js?cacheid=d0a0a4e4" defer></script>
+    <script type="text/javascript" src="/ROOT%23%3F/skin/index.js?cacheid=8dafe789" defer></script>
           <img src="/ROOT%23%3F/skin/feed.svg?cacheid=055b333f"
           <img src="/ROOT%23%3F/skin/langSelector.svg?cacheid=00b59961"
 )EXPECTEDRESULT"
@@ -413,7 +413,7 @@ R"EXPECTEDRESULT(    <script src="./skin/theme.js?cacheid=bcf280d6"></script>
     <link type="text/css" href="./skin/kiwix.css?cacheid=c5c66086" rel="Stylesheet" />
     <link type="text/css" href="./skin/taskbar.css?cacheid=ee48dee0" rel="Stylesheet" />
     <link type="text/css" href="./skin/autoComplete/css/autoComplete.css?cacheid=f2d376c4" rel="Stylesheet" />
-    <link rel="stylesheet" href="./skin/theme.css?cacheid=adb96731">
+    <link rel="stylesheet" href="./skin/theme.css?cacheid=aeb43b9e">
     <link type="text/css" href="./skin/print.css?cacheid=65b1c1d2" media="print" rel="Stylesheet" />
     <script type="text/javascript" src="./skin/polyfills.js?cacheid=a0e0343d"></script>
     <script type="module" src="./skin/i18n.js?cacheid=5a8f5337" defer></script>

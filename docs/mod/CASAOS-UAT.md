@@ -1,0 +1,86 @@
+# CasaOS acceptance test
+
+The UAT image is `libkiwix-mod:0.1.0-uat.1-amd64`. It runs on an x86-64
+CasaOS host with Docker and uses port 18181 on the host. The application
+runs as UID 65532 and reads ZIM files from a separate read-only mount.
+The archive and Compose file work offline once transferred to the host.
+
+## Start the UAT instance
+
+1. Extract the UAT kit and copy it to the CasaOS host. Run the commands
+   below from the extracted kit directory. The included ZIM is a small
+   repository fixture for the first run.
+
+   ```sh
+   sha256sum --check SHA256SUMS
+   uname -m
+   sudo docker load -i kiwix-mod-0.1.0-uat.1-amd64.tar.gz
+   sudo install -d -m 0755 /DATA/AppData/kiwix-mod-uat/zim
+   sudo install -m 0644 fixtures/zimfile.zim /DATA/AppData/kiwix-mod-uat/zim/zimfile.zim
+   ```
+
+2. In CasaOS, select **Install a customized app**, then **Import** and
+   select `compose.casaos.yml`. Check that the imported service shows
+   `/DATA/AppData/kiwix-mod-uat/zim` as the read-only `/data` mount and
+   port 18181 as the host port. Start the app and open
+   `http://<CasaOS-host>:18181/`. Choose a free host port and update
+   both `published` and `port_map` in the Compose file if 18181 is in use.
+   [CasaOS import workflow](https://github.com/IceWhaleTech/CasaOS/issues/1737)
+
+   If the importer rejects or tries to pull the locally loaded image,
+   use Docker Compose v2 from the CasaOS host and open the same URL.
+
+   ```sh
+   sudo docker compose -f compose.casaos.yml up -d --pull never
+   sudo docker compose -f compose.casaos.yml ps
+   ```
+
+3. To test your own archive, copy a representative ZIM into the UAT
+   directory and restart the service. The container UID must be able to
+   read the files and traverse the mounted directory. For a startup
+   failure, check the service logs for the listen address or ZIM path.
+
+   ```sh
+   sudo docker compose -f compose.casaos.yml logs --tail=80
+   ```
+
+## Acceptance checks
+
+| Check | Expected result |
+| --- | --- |
+| First visit and OS appearance | In a fresh profile the selector reads **System**. Changing the OS or browser preference changes the library colors. |
+| Explicit modes and persistence | Select **Dark**, open the fixture from the library, then reload and open another tab. The library and viewer toolbar use Dark. Try Light, then System. Browser back/forward and scroll remain usable. |
+| Search | Search for **Ray** in the viewer. Results follow the viewer's current appearance and links open archived pages. The same search opened directly follows System. |
+| Archive presentation | Compare the article before and after changing the appearance. The viewer controls change and the article keeps its own styling. Repeat with one of your own ZIMs. |
+| Narrow layout and keyboard | Repeat at phone width. Tab to **Appearance**, change it with the keyboard or touch, and check that the focused control remains visible. Check the library filters and viewer suggestions in both palettes. |
+| No-JS library | Disable JavaScript and open `/nojs`. The library follows System and its basic browse and content links still work. |
+| Offline restart | With the image already loaded, restart the container without internet access. Open the library and read a local archive. |
+
+If a check fails, capture the CasaOS version, browser version, page URL,
+appearance choice, expected result, and actual result. For startup or
+file access failures include the container log. Stop the UAT app from
+CasaOS if you imported it there. For a Compose-started app, run
+`sudo docker compose -f compose.casaos.yml down`. The UAT directory can
+be reused for the next image.
+
+## Rebuild from source
+
+The kit includes the fork source, the pinned libzim and kiwix-tools
+source archives, and the runtime Debian package list. To rebuild from
+the fork checkout with Docker BuildKit, run the following at the
+repository root. The build compiles the pinned libraries and runs the
+24 Linux Meson targets before producing the runtime image.
+
+```sh
+docker build --platform linux/amd64 -f docker/Dockerfile \
+  --build-arg "SOURCE_REVISION=$(git rev-parse HEAD)" \
+  -t libkiwix-mod:0.1.0-uat.1-amd64 .
+```
+
+When a build proxy requires its own trusted CA, add
+`--secret id=build_ca,src=/path/to/ca-bundle.pem` to use that CA only
+inside the relevant build steps. The Dockerfile uses signed Debian
+repositories and checksums for the two pinned upstream source archives.
+[Image recipe](../../docker/Dockerfile) ·
+[Appearance design](APPEARANCE.md) ·
+[Baseline](BASELINE.md)

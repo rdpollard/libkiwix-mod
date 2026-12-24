@@ -98,7 +98,8 @@
         color: var(--kiwix-text);
     }
 
-    input::placeholder {
+    input::placeholder,
+    .autoComplete_wrapper > input::placeholder {
         color: var(--kiwix-muted);
         opacity: 1;
     }

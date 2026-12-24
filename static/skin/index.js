@@ -617,9 +617,9 @@
     function updateFilterColors() {
         document.querySelectorAll('.filter').forEach(filter => {
             if (filter.value) {
-                filter.style = 'background-color: #858585; color: #fff';
+                filter.style = 'background-color: var(--kiwix-action, #858585); color: var(--kiwix-action-label, #fff)';
             } else {
-                filter.style = 'background-color: #ffffff; color: black';
+                filter.style = 'background-color: var(--kiwix-input, #fff); color: var(--kiwix-text, #000)';
             }
         });
     }
