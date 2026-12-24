@@ -8,6 +8,72 @@
     transition: top 0.5s ease;
 }
 
+.kiwix-library-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 72px;
+    padding: 10px clamp(16px, 3vw, 34px);
+    border-block-end: 1px solid var(--kiwix-outline, #687588);
+    border-block-end-color: color-mix(in srgb, var(--kiwix-outline, #687588) 38%, transparent);
+}
+
+.kiwix-library-brand {
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 1.35vw, 16px);
+}
+
+.kiwix-library-mark {
+    flex: 0 0 auto;
+    inline-size: 38px;
+    block-size: 38px;
+    background: currentColor;
+    mask: url("../skin/favicon/safari-pinned-tab.svg?KIWIXCACHEID") center / contain no-repeat;
+}
+
+.kiwix-library-brand h1 {
+    margin: 0;
+    font: 600 clamp(15px, 2vw, 21px)/1.2 poppins, system-ui, sans-serif;
+    letter-spacing: .065em;
+}
+
+.kiwix-library-header .kiwix-appearance {
+    flex: 0 0 auto;
+}
+
+.kiwix-library-header + .kiwixHomeBody {
+    min-height: calc(100vh - 104px);
+}
+
+.kiwix-library-header + .kiwixHomeBody .book__tags {
+    color: var(--kiwix-muted, #909090);
+}
+
+@media (max-width: 420px) {
+    .kiwix-library-header {
+        min-height: 64px;
+        gap: 8px;
+    }
+
+    .kiwix-library-mark {
+        inline-size: 32px;
+        block-size: 32px;
+    }
+
+    .kiwix-library-header + .kiwixHomeBody {
+        min-height: calc(100vh - 96px);
+    }
+}
+
+@media (forced-colors: active) {
+    .kiwix-library-mark {
+        forced-color-adjust: none;
+        background-color: CanvasText;
+    }
+}
+
 .kiwixHomeBody__results {
     font-size: 1.6rem;
     color: var(--kiwix-text, #333333);

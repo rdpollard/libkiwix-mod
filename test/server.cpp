@@ -74,9 +74,9 @@ const ResourceCollection resources200Compressible{
   { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/i18n.js" },
   { STATIC_CONTENT,  "/ROOT%23%3F/skin/i18n.js?cacheid=5a8f5337" },
   { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/index.css" },
-  { STATIC_CONTENT,  "/ROOT%23%3F/skin/index.css?cacheid=75f12061" },
+  { STATIC_CONTENT,  "/ROOT%23%3F/skin/index.css?cacheid=fef1a23c" },
   { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/index.js" },
-  { STATIC_CONTENT,  "/ROOT%23%3F/skin/index.js?cacheid=3a0ef070" },
+  { STATIC_CONTENT,  "/ROOT%23%3F/skin/index.js?cacheid=ddcd3960" },
   { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/iso6391To3.js" },
   { STATIC_CONTENT,  "/ROOT%23%3F/skin/iso6391To3.js?cacheid=ecde2bb3" },
   { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/isotope.pkgd.min.js" },
@@ -372,7 +372,7 @@ TEST_F(ServerTest, CacheIdsOfStaticResources)
       /* url */ "/ROOT%23%3F/",
 R"EXPECTEDRESULT(    <script src="/ROOT%23%3F/skin/theme.js?cacheid=bcf280d6"></script>
       href="/ROOT%23%3F/skin/kiwix.css?cacheid=c5c66086"
-      href="/ROOT%23%3F/skin/index.css?cacheid=75f12061"
+      href="/ROOT%23%3F/skin/index.css?cacheid=fef1a23c"
     <link rel="stylesheet" href="/ROOT%23%3F/skin/theme.css?cacheid=b5cb974a">
     <link rel="apple-touch-icon" sizes="180x180" href="/ROOT%23%3F/skin/favicon/apple-touch-icon.png?cacheid=f86f8df3">
     <link rel="icon" type="image/png" sizes="32x32" href="/ROOT%23%3F/skin/favicon/favicon-32x32.png?cacheid=79ded625">
@@ -386,7 +386,7 @@ R"EXPECTEDRESULT(    <script src="/ROOT%23%3F/skin/theme.js?cacheid=bcf280d6"></
     <script type="text/javascript" src="/ROOT%23%3F/skin/languages.js?cacheid=96e6ab18" defer></script>
     <script src="/ROOT%23%3F/skin/isotope.pkgd.min.js?cacheid=2e48d392" defer></script>
     <script src="/ROOT%23%3F/skin/iso6391To3.js?cacheid=ecde2bb3"></script>
-    <script type="text/javascript" src="/ROOT%23%3F/skin/index.js?cacheid=3a0ef070" defer></script>
+    <script type="text/javascript" src="/ROOT%23%3F/skin/index.js?cacheid=ddcd3960" defer></script>
 )EXPECTEDRESULT"
     },
     {
@@ -397,7 +397,8 @@ R"EXPECTEDRESULT(  src: url("../skin/fonts/Poppins.ttf?cacheid=af705837") format
     },
     {
       /* url */ "/ROOT%23%3F/skin/index.css",
-R"EXPECTEDRESULT(    background-image: var(--kiwix-search-icon, url('../skin/search-icon.svg?cacheid=b10ae7ed'));
+R"EXPECTEDRESULT(    mask: url("../skin/favicon/safari-pinned-tab.svg?cacheid=8d487e95") center / contain no-repeat;
+    background-image: var(--kiwix-search-icon, url('../skin/search-icon.svg?cacheid=b10ae7ed'));
 )EXPECTEDRESULT"
     },
     {

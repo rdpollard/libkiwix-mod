@@ -67,7 +67,7 @@ ExpectedOutputRegistry::ExpectedOutputRegistry()
   "    />\n" \
   "    <link\n" \
   "      type=\"text/css\"\n" \
-  "      href=\"/ROOT%23%3F/skin/index.css?cacheid=75f12061\"\n" \
+  "      href=\"/ROOT%23%3F/skin/index.css?cacheid=fef1a23c\"\n" \
   "      rel=\"Stylesheet\"\n" \
   "    />\n" \
   "    <link rel=\"stylesheet\" href=\"/ROOT%23%3F/skin/theme.css?cacheid=b5cb974a\">\n" \

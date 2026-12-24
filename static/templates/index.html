@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <script src="{{root}}/skin/theme.js?KIWIXCACHEID"></script>
     <link type="root" href="{{root}}">
-    <title>Welcome to Kiwix Server</title>
+    <title>POLLARD OFFLINE KB</title>
     <link
       type="text/css"
       href="{{root}}/skin/kiwix.css?KIWIXCACHEID"
@@ -43,7 +43,7 @@
   <body>
     <noscript>
       <style>
-        .kiwixNav, .kiwixHomeBody, #feedLink, .kiwixfooter {
+        .kiwixHomeBody, .kiwixfooter {
           display: none;
         }
         html, body {
@@ -64,45 +64,21 @@
         <span id="noScriptLinkText">This page cannot be accessed if JavaScript is not enabled. Please head over to <a href="{{root}}/nojs">nojs endpoint.</a></span>
       </div>
     </noscript>
-    <div class='kiwixNav'>
-      <div class="kiwix-header-actions">
-        <a class="kiwix-header-action" href="{{root}}/catalog/v3/entries?count=-1" id="feedLink"
-           aria-label="Library OPDS Feed" title="Library OPDS Feed">
-          <span class="kiwix-icon kiwix-icon--rss" aria-hidden="true"></span>
-        </a>
-        <button type="button" class="kiwix-header-action"
-                onclick="window.modalUILanguageSelector?.show()"
-                aria-label="Select UI language" title="Select UI language">
-          <span class="kiwix-icon kiwix-icon--languages" aria-hidden="true"></span>
-        </button>
-        <label class="kiwix-header-action kiwix-appearance" hidden>
-          <span class="kiwix-icon kiwix-icon--appearance" aria-hidden="true"></span>
-          <span class="kiwix-appearance-label" data-appearance-message="appearance-label">Appearance</span>
-          <select>
-            <option value="system" data-appearance-message="appearance-system">System</option>
-            <option value="light" data-appearance-message="appearance-light">Light</option>
-            <option value="dark" data-appearance-message="appearance-dark">Dark</option>
-          </select>
-        </label>
+    <header class="kiwixNav kiwix-library-header">
+      <div class="kiwix-library-brand">
+        <span class="kiwix-library-mark" role="img" aria-label="Kiwix"></span>
+        <h1>POLLARD OFFLINE KB</h1>
       </div>
-      <div class="kiwixNav__filters">
-        <div class="kiwixNav__select">
-          <select name="lang" id="languageFilter" class='kiwixNav__kiwixFilter filter'>
-            <option value="" selected>All languages</option>
-          </select>
-        </div>
-        <div class="kiwixNav__select">
-          <select name="category" id="categoryFilter" class='kiwixNav__kiwixFilter filter'>
-            <option value="" selected>All categories</option>
-          </select>
-        </div>
-      </div>
-      <form id='kiwixSearchForm' class='kiwixNav__SearchForm'>
-        <input type="text" name="q" accesskey="s" placeholder="Search" id="searchFilter" class='kiwixSearch filter'>
-        <span class="kiwixButton tagFilterLabel"></span>
-        <input type="submit" class="kiwixButton kiwixButtonHover" id="searchButton" value="Search"/>
-      </form>
-    </div>
+      <label class="kiwix-header-action kiwix-appearance" hidden>
+        <span class="kiwix-icon kiwix-icon--appearance" aria-hidden="true"></span>
+        <span class="kiwix-appearance-label" data-appearance-message="appearance-label">Appearance</span>
+        <select>
+          <option value="system" data-appearance-message="appearance-system">System</option>
+          <option value="light" data-appearance-message="appearance-light">Light</option>
+          <option value="dark" data-appearance-message="appearance-dark">Dark</option>
+        </select>
+      </label>
+    </header>
     <div class="kiwixHomeBody">
       <div class="book__list">
         <h3 class="kiwixHomeBody__results"></h3>
