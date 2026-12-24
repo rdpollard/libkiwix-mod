@@ -18,6 +18,7 @@
       }
     </style>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="./skin/theme.js?KIWIXCACHEID"></script>
     <link rel="shortcut icon" href="./skin/favicon/favicon.ico?KIWIXCACHEID">
     <link rel="icon" type="image/png" sizes="32x32" href="./skin/favicon/favicon-32x32.png?KIWIXCACHEID">
     <link rel="icon" type="image/png" sizes="16x16" href="./skin/favicon/favicon-16x16.png?KIWIXCACHEID">
@@ -25,6 +26,7 @@
     <link type="text/css" href="./skin/kiwix.css?KIWIXCACHEID" rel="Stylesheet" />
     <link type="text/css" href="./skin/taskbar.css?KIWIXCACHEID" rel="Stylesheet" />
     <link type="text/css" href="./skin/autoComplete/css/autoComplete.css?KIWIXCACHEID" rel="Stylesheet" />
+    <link rel="stylesheet" href="./skin/theme.css?KIWIXCACHEID">
     <link type="text/css" href="./skin/print.css?KIWIXCACHEID" media="print" rel="Stylesheet" />
     <script type="text/javascript" src="./skin/polyfills.js?KIWIXCACHEID"></script>
     <script type="text/javascript" src="./viewer_settings.js"></script>
@@ -87,13 +89,23 @@
             </span>
           </div>
         </div>
-        <a onclick="window.modalUILanguageSelector.show()"
-           alt="Select UI language"
-           aria-label="Select UI language"
-           title="Select UI language">
-          <img id="uiLanguageSelectorButton"
-               src="./skin/langSelector.svg?KIWIXCACHEID">
-        </a>
+        <div class="kiwix-header-actions">
+          <a onclick="window.modalUILanguageSelector.show()"
+             alt="Select UI language"
+             aria-label="Select UI language"
+             title="Select UI language">
+            <img id="uiLanguageSelectorButton"
+                 src="./skin/langSelector.svg?KIWIXCACHEID">
+          </a>
+          <label class="kiwix-appearance" hidden>
+            <span data-appearance-message="appearance-label">Appearance</span>
+            <select>
+              <option value="system" data-appearance-message="appearance-system">System</option>
+              <option value="light" data-appearance-message="appearance-light">Light</option>
+              <option value="dark" data-appearance-message="appearance-dark">Dark</option>
+            </select>
+          </label>
+        </div>
       </div>
     </div>
 

@@ -1,0 +1,40 @@
+name: kiwix-mod-uat
+services:
+  kiwix:
+    image: libkiwix-mod:0.1.0-uat.1-amd64
+    platform: linux/amd64
+    pull_policy: never
+    ports:
+      - target: 8080
+        published: "18181"
+        protocol: tcp
+    volumes:
+      - type: bind
+        source: /DATA/AppData/kiwix-mod-uat/zim
+        target: /data
+        read_only: true
+    command: ["--port=8080", "/data"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    x-casaos:
+      ports:
+        - container: "8080"
+          description:
+            en_us: Kiwix Serve web interface
+      volumes:
+        - container: /data
+          description:
+            en_us: Directory with local ZIM archives
+x-casaos:
+  architectures: [amd64]
+  main: kiwix
+  category: Education
+  title:
+    en_us: Kiwix Mod UAT
+  tagline:
+    en_us: Offline library appearance preview
+  scheme: http
+  index: /
+  port_map: "18181"

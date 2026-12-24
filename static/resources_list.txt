@@ -13,6 +13,8 @@ skin/search-icon.svg
 skin/iso6391To3.js
 skin/isotope.pkgd.min.js
 skin/index.js
+skin/theme.js
+skin/theme.css
 skin/autoComplete/autoComplete.min.js
 skin/error.css
 skin/print.css

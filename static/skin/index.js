@@ -23,7 +23,12 @@
     let isFetching = false;
     let noResultInjected = false;
     const filters = getCookie(filterCookieName);
-    const filterLanguage = localStorage.getItem(filterLanguageStorageKey);
+    let filterLanguage = null;
+    try {
+        filterLanguage = localStorage.getItem(filterLanguageStorageKey);
+    } catch {
+        // The fragment and cookie can still supply filters.
+    }
     let params = new FragmentParams(window.location.hash || filters || '');
     if (!params.has('lang') && filterLanguage !== null) {
         params.set('lang', filterLanguage);
@@ -51,7 +56,12 @@
       window.modalUILanguageSelector.close();
       const s = document.getElementById("ui_language");
       const lang = s.options[s.selectedIndex].value;
-      localStorage.setItem('userlang', lang);
+      try {
+        localStorage.setItem('userlang', lang);
+      } catch {
+        setUserLanguage(lang, updateUIText);
+        return;
+      }
       window.location.reload();
     }
 
@@ -91,7 +101,11 @@
     function saveFilteringSettings(params) {
         setCookie(filterCookieName, params.toString(), oneDayDelta);
         if (params.has('lang')) {
-            localStorage.setItem(filterLanguageStorageKey, params.get('lang'));
+            try {
+                localStorage.setItem(filterLanguageStorageKey, params.get('lang'));
+            } catch {
+                // The filter remains in the current URL.
+            }
         }
     }
 
@@ -655,7 +669,7 @@
         if ((Math.abs(previousScrollTop - st) <= 5) || !enableAutoHiding)
             return;
         const kiwixNav = document.querySelector('.kiwixNav');
-        if (st > previousScrollTop) {
+        if (st > previousScrollTop && !kiwixNav.matches(':focus-within')) {
             kiwixNav.style.position = 'fixed';
             kiwixNav.style.top = '-100%';
         } else {

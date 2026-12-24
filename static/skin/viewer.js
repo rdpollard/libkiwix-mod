@@ -223,13 +223,16 @@ let previousScrollTop = Infinity;
 
 function updateToolbarVisibilityState() {
   const iframeDoc = contentIframe.contentDocument;
+  if ( !iframeDoc ) {
+    return;
+  }
   const st = iframeDoc.documentElement.scrollTop || iframeDoc.body.scrollTop;
   if ( Math.abs(previousScrollTop - st) <= 5 )
       return;
 
   const kiwixToolBar = document.querySelector('#kiwixtoolbar');
 
-  if (st > previousScrollTop) {
+  if (st > previousScrollTop && !kiwixToolBar.matches(':focus-within')) {
       kiwixToolBar.style.position = 'fixed';
       kiwixToolBar.style.top = '-100%';
   } else {
@@ -695,9 +698,39 @@ function setup_chaperon_mode() {
   }
 }
 
+function applyEmbeddedSearchAppearance() {
+  const frameDoc = contentIframe.contentDocument;
+  if ( !frameDoc || frameDoc.contentType !== 'text/html' ) {
+    return;
+  }
+  const frameUrl = new URL(frameDoc.URL);
+  const searchUrl = new URL(`${FULL_ROOT_URL}/search`);
+  if ( frameUrl.origin !== searchUrl.origin || frameUrl.pathname !== searchUrl.pathname ) {
+    return;
+  }
+  const searchStylesheet = `${FULL_ROOT_URL}/skin/search_results.css`;
+  const isSearchPage = frameDoc.documentElement.hasAttribute('data-kiwix-search')
+    || Array.from(frameDoc.querySelectorAll('link[rel="stylesheet"]')).some(link =>
+      link.href.split('?')[0] === searchStylesheet);
+  if ( !isSearchPage ) {
+    return;
+  }
+
+  const attribute = 'data-kiwix-appearance';
+  const mode = document.documentElement.getAttribute(attribute);
+  if ( mode ) {
+    frameDoc.documentElement.setAttribute(attribute, mode);
+  } else {
+    frameDoc.documentElement.removeAttribute(attribute);
+  }
+}
+
+window.addEventListener('kiwix:appearance-change', applyEmbeddedSearchAppearance);
+
 function on_content_load() {
   const loader = document.getElementById("kiwix__loader");
 
+  applyEmbeddedSearchAppearance();
   contentIframe.classList.remove("hidden");
   loader.style.display = "none";
   contentIframe.contentWindow.onhashchange = handle_content_url_change;
