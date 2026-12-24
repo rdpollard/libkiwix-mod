@@ -1,0 +1,250 @@
+/* The viewer iframe stays outside any element with a color-scheme override. */
+@media screen {
+    :root {
+        --kiwix-canvas: #ffffff;
+        --kiwix-surface: #f4f6f8;
+        --kiwix-input: #ffffff;
+        --kiwix-selected: #e3eff8;
+        --kiwix-text: #202124;
+        --kiwix-muted: #4a5563;
+        --kiwix-link: #0044cc;
+        --kiwix-visited: #663399;
+        --kiwix-outline: #687588;
+        --kiwix-focus: #005fcc;
+        --kiwix-action: #005b80;
+        --kiwix-action-hover: #004969;
+        --kiwix-action-label: #ffffff;
+        --kiwix-success: #27632b;
+        --kiwix-scheme: light;
+    }
+
+    :root[data-kiwix-appearance="dark"] {
+        --kiwix-canvas: #141922;
+        --kiwix-surface: #202938;
+        --kiwix-input: #192231;
+        --kiwix-selected: #31445d;
+        --kiwix-text: #f2f5fa;
+        --kiwix-muted: #b3bfcc;
+        --kiwix-link: #8cc8ff;
+        --kiwix-visited: #cfb6ff;
+        --kiwix-outline: #8392a6;
+        --kiwix-focus: #9bd1ff;
+        --kiwix-action: #89daf2;
+        --kiwix-action-hover: #b5e9f7;
+        --kiwix-action-label: #10232d;
+        --kiwix-success: #a0dc9d;
+        --kiwix-scheme: dark;
+        --kiwix-appearance-icon: url("../skin/lucide/moon.svg?KIWIXCACHEID");
+        --kiwix-icon-invert: 1;
+        --kiwix-search-icon: none;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        :root:not([data-kiwix-appearance]) {
+            --kiwix-canvas: #141922;
+            --kiwix-surface: #202938;
+            --kiwix-input: #192231;
+            --kiwix-selected: #31445d;
+            --kiwix-text: #f2f5fa;
+            --kiwix-muted: #b3bfcc;
+            --kiwix-link: #8cc8ff;
+            --kiwix-visited: #cfb6ff;
+            --kiwix-outline: #8392a6;
+            --kiwix-focus: #9bd1ff;
+            --kiwix-action: #89daf2;
+            --kiwix-action-hover: #b5e9f7;
+            --kiwix-action-label: #10232d;
+            --kiwix-success: #a0dc9d;
+            --kiwix-scheme: dark;
+            --kiwix-appearance-icon: url("../skin/lucide/moon.svg?KIWIXCACHEID");
+            --kiwix-icon-invert: 1;
+            --kiwix-search-icon: none;
+        }
+    }
+
+    .kiwixNav,
+    #kiwixtoolbar,
+    .modal {
+        color-scheme: var(--kiwix-scheme);
+    }
+
+    :focus-visible,
+    .autoComplete_wrapper > input:focus-visible {
+        outline: 2px solid var(--kiwix-focus);
+        outline-offset: 2px;
+    }
+
+    .kiwixNav__select:focus-within {
+        outline: 2px solid var(--kiwix-focus);
+        outline-offset: 2px;
+    }
+
+    /* Show a distinct ring against both the filled button and its surroundings. */
+    :is(.kiwixButton, .book__download):focus-visible {
+        box-shadow: 0 0 0 2px var(--kiwix-canvas);
+    }
+
+    .kiwixNav:focus-within,
+    #kiwixtoolbar:focus-within {
+        top: 0 !important;
+    }
+
+    a:link {
+        color: var(--kiwix-link);
+    }
+
+    a:visited {
+        color: var(--kiwix-visited);
+    }
+
+    a.book__link {
+        color: var(--kiwix-text);
+    }
+
+    input::placeholder,
+    .autoComplete_wrapper > input::placeholder {
+        color: var(--kiwix-muted);
+        opacity: 1;
+    }
+
+    label[for="kiwix_button_show_toggle"] img,
+    .modal-checksum__copy img,
+    .modal-content img[src*="/download.svg"],
+    .modal-content img[src*="/magnet.svg"],
+    .modal-close-button svg {
+        filter: invert(var(--kiwix-icon-invert, 0));
+    }
+
+    .book__download > img {
+        filter: invert(var(--kiwix-icon-invert, 0));
+    }
+
+    .autoComplete_wrapper > ul {
+        background-color: var(--kiwix-input);
+        border-color: var(--kiwix-outline);
+    }
+
+    .autoComplete_wrapper > ul > li {
+        color: var(--kiwix-text);
+        background-color: var(--kiwix-input);
+    }
+
+    .autoComplete_wrapper > ul > li > a {
+        color: inherit;
+    }
+
+    .autoComplete_wrapper > ul > li:hover,
+    .autoComplete_wrapper > ul > li[aria-selected="true"] {
+        background-color: var(--kiwix-selected);
+    }
+
+    .autoComplete_wrapper > ul > li mark {
+        color: var(--kiwix-link);
+    }
+}
+
+.kiwix-header-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+.kiwix-header-action {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 44px;
+    block-size: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--kiwix-text, #202124);
+    cursor: pointer;
+}
+
+.kiwix-header-action:any-link {
+    color: var(--kiwix-text, #202124);
+}
+
+.kiwix-header-action:hover {
+    background: var(--kiwix-selected, #e3eff8);
+}
+
+.kiwix-header-action[hidden] {
+    display: none;
+}
+
+/* Lucide 0.468.0, f12b0de177fbc2a6795e99be065887e72b237123. See lucide/LICENSE. */
+.kiwix-icon {
+    inline-size: 20px;
+    block-size: 20px;
+    background-color: currentColor;
+    mask: var(--kiwix-icon) center / contain no-repeat;
+}
+
+.kiwix-icon--rss {
+    --kiwix-icon: url("../skin/lucide/rss.svg?KIWIXCACHEID");
+}
+
+.kiwix-icon--languages {
+    --kiwix-icon: url("../skin/lucide/languages.svg?KIWIXCACHEID");
+}
+
+.kiwix-icon--appearance {
+    --kiwix-icon: var(--kiwix-appearance-icon, url("../skin/lucide/sun.svg?KIWIXCACHEID"));
+}
+
+.kiwix-appearance {
+    position: relative;
+}
+
+.kiwix-appearance:focus-within {
+    outline: 2px solid var(--kiwix-focus, #005fcc);
+    outline-offset: 2px;
+}
+
+.kiwix-appearance-label {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.kiwix-appearance select {
+    /* Keep the native picker over the icon for mouse, touch, and keyboard use. */
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+#kiwixtoolbar > .kiwix-header-actions {
+    flex: 0 0 auto;
+}
+
+@media (max-width: 645px) {
+    #kiwixtoolbar {
+        flex-wrap: wrap;
+    }
+    #kiwixtoolbar > .kiwix-header-actions {
+        margin-block-start: 0.4rem;
+    }
+}
+
+@media (forced-colors: active) {
+    :focus-visible,
+    .kiwixNav__select:focus-within,
+    .kiwix-appearance:focus-within {
+        outline-color: Highlight;
+    }
+
+    .kiwix-icon {
+        forced-color-adjust: none;
+        background-color: CanvasText;
+    }
+}

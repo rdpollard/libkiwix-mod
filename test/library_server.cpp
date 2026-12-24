@@ -899,14 +899,24 @@ TEST(NoJSDownloadLinks, eachAcquisitionLinkIsUsedAsIs) {
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Download book</title>
-</head>
 <style>
+    @media screen {
+        :root { color-scheme: light dark; }
+        body {
+            background: light-dark(#fff, #141922);
+            color: light-dark(#202124, #f2f5fa);
+        }
+        a:link { color: light-dark(#0044cc, #8cc8ff); }
+        a:visited { color: light-dark(#663399, #cfb6ff); }
+    }
+
     .downloadLinksTitle {
         text-align: center;
         font-size: 32px;
         margin-bottom: 8px;
     }
 </style>
+</head>
 <body>
     <div class="downloadLinksTitle">
         Download links for <b><i>All links</i></b>
@@ -940,14 +950,24 @@ TEST(NoJSDownloadLinks, missingLinkKindsAreOmitted) {
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Download book</title>
-</head>
 <style>
+    @media screen {
+        :root { color-scheme: light dark; }
+        body {
+            background: light-dark(#fff, #141922);
+            color: light-dark(#202124, #f2f5fa);
+        }
+        a:link { color: light-dark(#0044cc, #8cc8ff); }
+        a:visited { color: light-dark(#663399, #cfb6ff); }
+    }
+
     .downloadLinksTitle {
         text-align: center;
         font-size: 32px;
         margin-bottom: 8px;
     }
 </style>
+</head>
 <body>
     <div class="downloadLinksTitle">
         Download links for <b><i>Metalink only</i></b>

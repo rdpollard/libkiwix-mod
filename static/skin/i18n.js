@@ -127,19 +127,32 @@ function getDefaultUserLanguage() {
 }
 
 function getUserLanguage() {
-  return new URLSearchParams(window.location.search).get('userlang')
-      || window.localStorage.getItem('userlang')
-      || getDefaultUserLanguage();
+  const requestedLanguage = new URLSearchParams(window.location.search).get('userlang');
+  if ( requestedLanguage ) {
+    return requestedLanguage;
+  }
+  try {
+    return window.localStorage.getItem('userlang') || getDefaultUserLanguage();
+  } catch {
+    return getDefaultUserLanguage();
+  }
 }
 
 function setUserLanguage(lang, callback) {
-  window.localStorage.setItem('userlang', lang);
+  try {
+    window.localStorage.setItem('userlang', lang);
+  } catch {
+    // The current document can still use the selected language.
+  }
   Translations.load(lang);
   Translations.whenReady(() => {
     // Set the page language and text direction (RTL or LTR)
     const metadata = Translations.data[lang] && Translations.data[lang]['@metadata'];
     document.documentElement.lang = lang;
     document.documentElement.dir = metadata && metadata.direction === 'rtl' ? 'rtl' : 'ltr';
+    for (const element of document.querySelectorAll('[data-appearance-message]')) {
+      element.textContent = $t(element.dataset.appearanceMessage);
+    }
     callback();
   });
 }

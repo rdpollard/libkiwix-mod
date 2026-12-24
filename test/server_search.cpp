@@ -14,25 +14,60 @@ std::string makeSearchResultsHtml(const std::string& pattern,
                                   const std::string& footer)
 {
   const char SEARCHRESULTS_HTML_TEMPLATE[] = R"HTML(<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html xmlns="http://www.w3.org/1999/xhtml" data-kiwix-search>
   <head>
     <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
     //EOLWHITESPACEMARKER
     <style type="text/css">
+      :root {
+        --search-canvas: #fff;
+        --search-text: #202124;
+        --search-muted: #4a5563;
+        --search-link: #0044cc;
+        --search-visited: #663399;
+        --search-selected: #e3eff8;
+        --search-focus: #005fcc;
+      }
+
+      @media screen {
+        :root {
+          color-scheme: light dark;
+          @supports (color: light-dark(white, black)) {
+            --search-canvas: light-dark(#fff, #141922);
+            --search-text: light-dark(#202124, #f2f5fa);
+            --search-muted: light-dark(#4a5563, #b3bfcc);
+            --search-link: light-dark(#0044cc, #8cc8ff);
+            --search-visited: light-dark(#663399, #cfb6ff);
+            --search-selected: light-dark(#e3eff8, #31445d);
+            --search-focus: light-dark(#005fcc, #9bd1ff);
+          }
+        }
+
+        :root[data-kiwix-appearance="light"] { color-scheme: light; }
+        :root[data-kiwix-appearance="dark"] { color-scheme: dark; }
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--search-focus);
+        outline-offset: 2px;
+      }
+
       body{
-      color: #000000;
+      background: var(--search-canvas);
+      color: var(--search-text);
       font: small/normal Arial,Helvetica,Sans-Serif;
       margin-top: 0.5em;
       font-size: 90%;
       }
 
       a{
-      color: #04c;
+      color: var(--search-link);
       }
 
       a:visited {
-      color: #639
+      color: var(--search-visited)
       }
 
       a:hover {
@@ -70,12 +105,12 @@ std::string makeSearchResultsHtml(const std::string& pattern,
       }
 
       .informations {
-      color: #388222;
+      color: var(--search-muted);
       font-size: 100%;
       }
 
       .book-title {
-      color: #662200;
+      color: var(--search-muted);
       font-size: 100%;
       }
 
@@ -95,7 +130,7 @@ std::string makeSearchResultsHtml(const std::string& pattern,
       }
 
       .footer a:hover {
-      background: #ededed;
+      background: var(--search-selected);
       }
 
       .footer ul, .footer li {
@@ -109,13 +144,13 @@ std::string makeSearchResultsHtml(const std::string& pattern,
       }
 
       .selected {
-      background: #ededed;
+      background: var(--search-selected);
       }
 
     </style>
     <title>%USERLANGMARKER%Search: %PATTERN%</title>
   </head>
-  <body bgcolor="white">
+  <body>
     <div class="header">
       %HEADER%
     </div>
@@ -1581,7 +1616,7 @@ std::string invalidRequestErrorHtml(std::string url,
   <head>
     <meta content="text/html;charset=UTF-8" http-equiv="content-type" />
     <title>Invalid request</title>
-    <script type="module" src="/ROOT%23%3F/skin/i18n.js?cacheid=eca0b41c"></script>
+    <script type="module" src="/ROOT%23%3F/skin/i18n.js?cacheid=5a8f5337"></script>
     <script type="text/javascript" src="/ROOT%23%3F/skin/languages.js?cacheid=96e6ab18" defer></script>
     <script>
       window.KIWIX_RESPONSE_TEMPLATE = )" + ERROR_HTML_TEMPLATE_JS_STRING + R"(;

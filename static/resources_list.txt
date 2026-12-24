@@ -6,6 +6,10 @@ skin/500.svg
 skin/blocklink.svg
 skin/feed.svg
 skin/langSelector.svg
+skin/lucide/rss.svg
+skin/lucide/languages.svg
+skin/lucide/sun.svg
+skin/lucide/moon.svg
 skin/download.svg
 skin/download-white.svg
 skin/copy.svg
@@ -13,6 +17,8 @@ skin/search-icon.svg
 skin/iso6391To3.js
 skin/isotope.pkgd.min.js
 skin/index.js
+skin/theme.js
+skin/theme.css
 skin/autoComplete/autoComplete.min.js
 skin/error.css
 skin/print.css

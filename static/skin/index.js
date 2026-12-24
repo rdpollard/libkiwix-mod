@@ -8,6 +8,7 @@
     }
 
     const root = document.querySelector(`link[type='root']`).getAttribute('href');
+    const libraryHeader = document.querySelector('.kiwix-library-header');
     const incrementalLoadingParams = {
         start: 0,
         count: viewPortToCount()
@@ -22,8 +23,17 @@
     let iso;
     let isFetching = false;
     let noResultInjected = false;
-    const filters = getCookie(filterCookieName);
-    const filterLanguage = localStorage.getItem(filterLanguageStorageKey);
+    // The built-in library honors explicit URL filters. Custom indexes can
+    // still restore the filter settings of their visible controls.
+    const filters = libraryHeader ? undefined : getCookie(filterCookieName);
+    let filterLanguage = null;
+    if (!libraryHeader) {
+        try {
+            filterLanguage = localStorage.getItem(filterLanguageStorageKey);
+        } catch {
+            // The fragment and cookie can still supply filters.
+        }
+    }
     let params = new FragmentParams(window.location.hash || filters || '');
     if (!params.has('lang') && filterLanguage !== null) {
         params.set('lang', filterLanguage);
@@ -42,8 +52,9 @@
             }
         }
         const feedLink = `${root}/catalog/v3/entries?count=-1&${filteredParams.toString()}`;
-        document.querySelector('#headFeedLink').href = feedLink;
-        document.querySelector('#feedLink').href = feedLink;
+        for (const link of document.querySelectorAll('#headFeedLink, #feedLink')) {
+            link.href = feedLink;
+        }
         setFeedToolTip();
     }
 
@@ -51,7 +62,12 @@
       window.modalUILanguageSelector.close();
       const s = document.getElementById("ui_language");
       const lang = s.options[s.selectedIndex].value;
-      localStorage.setItem('userlang', lang);
+      try {
+        localStorage.setItem('userlang', lang);
+      } catch {
+        setUserLanguage(lang, updateUIText);
+        return;
+      }
       window.location.reload();
     }
 
@@ -91,7 +107,11 @@
     function saveFilteringSettings(params) {
         setCookie(filterCookieName, params.toString(), oneDayDelta);
         if (params.has('lang')) {
-            localStorage.setItem(filterLanguageStorageKey, params.get('lang'));
+            try {
+                localStorage.setItem(filterLanguageStorageKey, params.get('lang'));
+            } catch {
+                // The filter remains in the current URL.
+            }
         }
     }
 
@@ -212,8 +232,9 @@
         }
         const tags = htmlDecode(getInnerHtml(book, 'tags'));
         const tagList = tags.split(';').filter(tag => {return !(tag.startsWith('_'))});
-        const tagFilterLinks = tagList.map((tagValue) => generateTagLink(tagValue));
-        const tagHtml = tagFilterLinks.join(' | ');
+        const tagHtml = tagList.map(tagValue => libraryHeader
+            ? htmlEncode(tagValue.toLowerCase())
+            : generateTagLink(tagValue)).join(' | ');
         let downloadLink;
         let zimSize = 0;
         try {
@@ -494,7 +515,10 @@
                 }
                 optionStr += (hfTitle != '') ? `<option value="${value}">${hfTitle}</option>` : '';
             });
-            document.querySelector(nodeQuery).innerHTML += optionStr;
+            const select = document.querySelector(nodeQuery);
+            if (select) {
+                select.innerHTML += optionStr;
+            }
         });
     }
 
@@ -603,9 +627,9 @@
     function updateFilterColors() {
         document.querySelectorAll('.filter').forEach(filter => {
             if (filter.value) {
-                filter.style = 'background-color: #858585; color: #fff';
+                filter.style = 'background-color: var(--kiwix-action, #858585); color: var(--kiwix-action-label, #fff)';
             } else {
-                filter.style = 'background-color: #ffffff; color: black';
+                filter.style = 'background-color: var(--kiwix-input, #fff); color: var(--kiwix-text, #000)';
             }
         });
     }
@@ -639,6 +663,9 @@
     }
 
     function updateVisibleParams() {
+        if (libraryHeader) {
+            return;
+        }
         document.querySelectorAll('.filter').forEach(filter => {filter.value = params.get(filter.name) || ''});
         updateFilterColors();
         const tagKey = params.get('tag');
@@ -655,7 +682,7 @@
         if ((Math.abs(previousScrollTop - st) <= 5) || !enableAutoHiding)
             return;
         const kiwixNav = document.querySelector('.kiwixNav');
-        if (st > previousScrollTop) {
+        if (st > previousScrollTop && !kiwixNav.matches(':focus-within')) {
             kiwixNav.style.position = 'fixed';
             kiwixNav.style.top = '-100%';
         } else {
@@ -684,10 +711,20 @@
     window.addEventListener('hashchange', () => resetAndFilter());
 
     function setFeedToolTip() {
-        const feedLogoElem = document.getElementById('feedLogo');
-        const libraryOpdsFeedHint = opdsFeedHintByParams();
-        for (const attr of ["alt", "aria-label", "title"] ) {
-            feedLogoElem.setAttribute(attr, libraryOpdsFeedHint);
+        const feedLink = document.getElementById('feedLink');
+        if (!feedLink) {
+            return;
+        }
+        const hint = opdsFeedHintByParams();
+        feedLink.setAttribute('aria-label', hint);
+        feedLink.title = hint;
+
+        // Custom indexes can still use the original image.
+        const feedLogo = document.getElementById('feedLogo');
+        if (feedLogo) {
+            feedLogo.alt = hint;
+            feedLogo.title = hint;
+            feedLogo.setAttribute('aria-label', hint);
         }
     }
 
@@ -707,6 +744,9 @@
 
     function updateUIText() {
         footer.innerHTML = $t("powered-by-kiwix-html");
+        if (libraryHeader) {
+            return;
+        }
         const searchText = $t("search");
         document.getElementById('searchFilter').placeholder = searchText;
         document.getElementById('searchButton').value = searchText;
@@ -715,29 +755,7 @@
         setFeedToolTip();
     }
 
-    async function onload() {
-        initUILanguageSelector(getUserLanguage(), changeUILanguage);
-        iso = new Isotope( '.book__list', {
-            itemSelector: '.book',
-            getSortData:{
-                weight: function( itemElem ) {
-                    const index = itemElem.getAttribute('data-idx');
-                    return index ? parseInt(index) : Infinity;
-                }
-            },
-            sortBy: 'weight',
-            layoutMode: 'masonry',
-            masonry: {
-                fitWidth: true
-            }
-        });
-        footer = document.getElementById('kiwixfooter');
-        updateUIText();
-        fadeOutDiv = document.getElementById('fadeOut');
-        loader = document.querySelector('.loader');
-        await loadAndDisplayOptions('#languageFilter', `${root}/catalog/v3/languages`, 'language');
-        await loadAndDisplayOptions('#categoryFilter', `${root}/catalog/v3/categories`, 'title');
-        await loadAndDisplayBooks();
+    async function setupBrowseControls() {
         document.querySelectorAll('.filter').forEach(filter => {
             filter.addEventListener('change', () => {resetAndFilter(filter.name, filter.value)});
         });
@@ -761,9 +779,41 @@
                 langFilter.dispatchEvent(new Event('change'));
             }
         }
+    }
+
+    async function onload() {
+        if (!libraryHeader) {
+            initUILanguageSelector(getUserLanguage(), changeUILanguage);
+        }
+        iso = new Isotope( '.book__list', {
+            itemSelector: '.book',
+            getSortData:{
+                weight: function( itemElem ) {
+                    const index = itemElem.getAttribute('data-idx');
+                    return index ? parseInt(index) : Infinity;
+                }
+            },
+            sortBy: 'weight',
+            layoutMode: 'masonry',
+            masonry: {
+                fitWidth: true
+            }
+        });
+        footer = document.getElementById('kiwixfooter');
+        updateUIText();
+        fadeOutDiv = document.getElementById('fadeOut');
+        loader = document.querySelector('.loader');
+        await loadAndDisplayOptions('#languageFilter', `${root}/catalog/v3/languages`, 'language');
+        if (!libraryHeader) {
+            await loadAndDisplayOptions('#categoryFilter', `${root}/catalog/v3/categories`, 'title');
+        }
+        await loadAndDisplayBooks();
+        if (!libraryHeader) {
+            await setupBrowseControls();
+            saveFilteringSettings(params);
+            setInterval(updateNavVisibilityState, 250);
+        }
         updateFeedLink();
-        saveFilteringSettings(params);
-        setInterval(updateNavVisibilityState, 250);
     };
 
     window.onload = () => { setUserLanguage(getUserLanguage(), onload); }

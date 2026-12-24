@@ -11,15 +11,16 @@ against the fork. See the [roadmap](ROADMAP.md) and
 
 | Surface | Behavior |
 | --- | --- |
-| Library `/` | Put a visible **Appearance** label and native select beside the language control in the header. Theme the navigation, filter and search controls, cards, tag and load states, footer, and library dialogs. |
-| Viewer `/viewer#…` | Put the same select beside the viewer's language control, outside the group collapsed on narrow screens. Theme the toolbar, suggestions, language dialog, and loading overlay. When the toolbar is disabled, the viewer still reads the preference and readers can change it from the library. |
+| Library `/` | Show the Kiwix mark and **POLLARD OFFLINE KB** at the left of a single header row, with the sun or moon picker at the right. The library lists all books by default and honors explicit filters in bookmarked URLs. |
+| Viewer `/viewer#…` | Put the same icon and picker beside the viewer's language control, outside the group collapsed on narrow screens. Theme the toolbar, suggestions, language dialog, and loading overlay. When the toolbar is disabled, the viewer still reads the preference and readers can change it from the library. |
 | Search `/search` | Results and the search-unavailable page inside the viewer follow its preference. Opened directly, the same HTML follows System. Links, snippets, pagination, and XML format keep their existing behavior. |
 | No-JS library `/nojs` | The library and its download-links page follow System through CSS. The regular library's no-JS message and fallback link also follow System. |
 | Archive `/content/…` | The document retains its own behavior, including any theme control or system preference it already supports. PDFs, images, and media keep their presentation. |
 | Custom index | An operator-supplied `--customIndex` template keeps its presentation. The built-in viewer can still use a preference previously set on this instance. |
 
-Show choices in the order **System**, **Light**, **Dark**, with the active
-choice selected. A change takes effect immediately and retains focus,
+Show a sun for the effective light scheme and a moon for the effective
+dark scheme. Opening the picker reveals **System**, **Light**, and **Dark**,
+with the active choice selected. The theme picker uses locally bundled Lucide icons. A change takes effect immediately and retains focus,
 scroll, filters, active book, and history. Use the existing translation
 flow and English fallback for the label and choices. For narrow layouts,
 let the control wrap within the header or toolbar. Keep it outside

@@ -3,8 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script src="{{root}}/skin/theme.js?KIWIXCACHEID"></script>
     <link type="root" href="{{root}}">
-    <title>Welcome to Kiwix Server</title>
+    <title>POLLARD OFFLINE KB</title>
     <link
       type="text/css"
       href="{{root}}/skin/kiwix.css?KIWIXCACHEID"
@@ -15,6 +16,7 @@
       href="{{root}}/skin/index.css?KIWIXCACHEID"
       rel="Stylesheet"
     />
+    <link rel="stylesheet" href="{{root}}/skin/theme.css?KIWIXCACHEID">
     <link
       rel="alternate"
       type="application/atom+xml"
@@ -31,7 +33,6 @@
     <link rel="shortcut icon" href="{{root}}/skin/favicon/favicon.ico?KIWIXCACHEID">
     <meta name="msapplication-TileColor" content="#da532c">
     <meta name="msapplication-config" content="{{root}}/skin/favicon/browserconfig.xml?KIWIXCACHEID">
-    <meta name="theme-color" content="#ffffff">
     <script type="text/javascript" src="./skin/polyfills.js?KIWIXCACHEID"></script>
     <script type="module" src="{{root}}/skin/i18n.js?KIWIXCACHEID" defer></script>
     <script type="text/javascript" src="{{root}}/skin/languages.js?KIWIXCACHEID" defer></script>
@@ -42,7 +43,7 @@
   <body>
     <noscript>
       <style>
-        .kiwixNav, .kiwixHomeBody, #feedLink, .kiwixfooter {
+        .kiwixHomeBody, .kiwixfooter {
           display: none;
         }
         html, body {
@@ -63,40 +64,21 @@
         <span id="noScriptLinkText">This page cannot be accessed if JavaScript is not enabled. Please head over to <a href="{{root}}/nojs">nojs endpoint.</a></span>
       </div>
     </noscript>
-    <div class='kiwixNav'>
-      <a href="{{root}}/catalog/v3/entries?count=-1" id="feedLink">
-        <img src="{{root}}/skin/feed.svg?KIWIXCACHEID"
-             class="feedLogo"
-             id="feedLogo"
-             alt="Library OPDS Feed"
-             aria-label="Library OPDS Feed"
-             title="Library OPDS Feed">
-      </a>
-      <a onclick="window.modalUILanguageSelector.show()"
-         alt="Select UI language"
-         aria-label="Select UI language"
-         title="Select UI language">
-        <img src="{{root}}/skin/langSelector.svg?KIWIXCACHEID"
-             id="uiLanguageSelectorButton">
-      </a>
-      <div class="kiwixNav__filters">
-        <div class="kiwixNav__select">
-          <select name="lang" id="languageFilter" class='kiwixNav__kiwixFilter filter'>
-            <option value="" selected>All languages</option>
-          </select>
-        </div>
-        <div class="kiwixNav__select">
-          <select name="category" id="categoryFilter" class='kiwixNav__kiwixFilter filter'>
-            <option value="" selected>All categories</option>
-          </select>
-        </div>
+    <header class="kiwixNav kiwix-library-header">
+      <div class="kiwix-library-brand">
+        <span class="kiwix-library-mark" role="img" aria-label="Kiwix"></span>
+        <h1>POLLARD OFFLINE KB</h1>
       </div>
-      <form id='kiwixSearchForm' class='kiwixNav__SearchForm'>
-        <input type="text" name="q" accesskey="s" placeholder="Search" id="searchFilter" class='kiwixSearch filter'>
-        <span class="kiwixButton tagFilterLabel"></span>
-        <input type="submit" class="kiwixButton kiwixButtonHover" id="searchButton" value="Search"/>
-      </form>
-    </div>
+      <label class="kiwix-header-action kiwix-appearance" hidden>
+        <span class="kiwix-icon kiwix-icon--appearance" aria-hidden="true"></span>
+        <span class="kiwix-appearance-label" data-appearance-message="appearance-label">Appearance</span>
+        <select>
+          <option value="system" data-appearance-message="appearance-system">System</option>
+          <option value="light" data-appearance-message="appearance-light">Light</option>
+          <option value="dark" data-appearance-message="appearance-dark">Dark</option>
+        </select>
+      </label>
+    </header>
     <div class="kiwixHomeBody">
       <div class="book__list">
         <h3 class="kiwixHomeBody__results"></h3>
