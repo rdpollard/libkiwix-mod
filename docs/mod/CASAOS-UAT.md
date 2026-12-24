@@ -19,21 +19,24 @@ The archive and Compose file work offline once transferred to the host.
    sudo install -m 0644 fixtures/zimfile.zim /DATA/AppData/kiwix-mod-uat/zim/zimfile.zim
    ```
 
-2. In CasaOS, select **Install a customized app**, then **Import** and
-   select `compose.casaos.yml`. Check that the imported service shows
-   `/DATA/AppData/kiwix-mod-uat/zim` as the read-only `/data` mount and
-   port 18181 as the host port. Start the app and open
-   `http://<CasaOS-host>:18181/`. Choose a free host port and update
-   both `published` and `port_map` in the Compose file if 18181 is in use.
-   [CasaOS import workflow](https://github.com/IceWhaleTech/CasaOS/issues/1737)
-
-   If the importer rejects or tries to pull the locally loaded image,
-   use Docker Compose v2 from the CasaOS host and open the same URL.
+2. Use Docker Compose v2 on the CasaOS host to start from the local
+   image. Open `http://<CasaOS-host>:18181/`. If 18181 is in use, choose a
+   free host port and update both `published` and `port_map` in the
+   Compose file.
 
    ```sh
    sudo docker compose -f compose.casaos.yml up -d --pull never
    sudo docker compose -f compose.casaos.yml ps
    ```
+
+   To try managing the app from the dashboard instead, use
+   **Install a customized app → Import** and select `compose.casaos.yml`.
+   Check the read-only `/data` mount and host port before starting it.
+   CasaOS AppManagement can attempt a registry pull during import, even
+   with a local image. The Compose command above starts the image
+   offline. Use one launch method at a time.
+   [CasaOS import workflow](https://github.com/IceWhaleTech/CasaOS/issues/1737) ·
+   [AppManagement install path](https://github.com/IceWhaleTech/CasaOS-AppManagement/blob/debfa317f0f996b91b43210e8d57799461388704/service/compose_app.go#L491)
 
 3. To test your own archive, copy a representative ZIM into the UAT
    directory and restart the service. The container UID must be able to
