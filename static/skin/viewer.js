@@ -222,11 +222,11 @@ function updateSearchBoxForBookChange() {
 let previousScrollTop = Infinity;
 
 function updateToolbarVisibilityState() {
-  const iframeDoc = contentIframe.contentDocument;
-  if ( !iframeDoc ) {
+  const scrollingElement = contentIframe.contentDocument?.scrollingElement;
+  if ( !scrollingElement ) {
     return;
   }
-  const st = iframeDoc.documentElement.scrollTop || iframeDoc.body.scrollTop;
+  const st = scrollingElement.scrollTop;
   if ( Math.abs(previousScrollTop - st) <= 5 )
       return;
 

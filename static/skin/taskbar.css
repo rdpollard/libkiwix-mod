@@ -1,6 +1,6 @@
 #kiwixtoolbar {
     padding: .5em;
-    transition: 0.3s;
+    transition: top 0.3s;
     width: 100%;
     box-sizing: border-box;
     background: var(--kiwix-surface, #f4f6f8);

@@ -66,7 +66,8 @@
         color-scheme: var(--kiwix-scheme);
     }
 
-    :focus-visible {
+    :focus-visible,
+    .autoComplete_wrapper > input:focus-visible {
         outline: 2px solid var(--kiwix-focus);
         outline-offset: 2px;
     }
