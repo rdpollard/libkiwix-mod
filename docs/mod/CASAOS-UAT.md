@@ -1,9 +1,26 @@
 # CasaOS acceptance test
 
-The UAT image is `libkiwix-mod:0.1.0-uat.1-amd64`. It runs on an x86-64
+The UAT image is `libkiwix-mod:0.1.0-uat.2-amd64`. It runs on an x86-64
 CasaOS host with Docker and uses port 18181 on the host. The application
 runs as UID 65532 and reads ZIM files from a separate read-only mount.
 The archive and Compose file work offline once transferred to the host.
+
+## Upgrade an existing UAT instance
+
+Extract the new kit and load its image on the CasaOS host.
+
+```sh
+sha256sum --check SHA256SUMS
+sudo docker load -i kiwix-mod-0.1.0-uat.2-amd64.tar.gz
+```
+
+For a Compose-managed instance, update the existing service's `image`
+to `libkiwix-mod:0.1.0-uat.2-amd64` and run
+`sudo docker compose -f compose.casaos.yml up -d --pull never` from the
+existing Compose directory. The supplied Compose file uses the same
+project name, port, and archive path as the first kit. For a
+dashboard-managed instance, edit the existing app's image tag and keep
+its port and archive mount. Reload the page after restarting the app.
 
 ## Start the UAT instance
 
@@ -14,7 +31,7 @@ The archive and Compose file work offline once transferred to the host.
    ```sh
    sha256sum --check SHA256SUMS
    uname -m
-   sudo docker load -i kiwix-mod-0.1.0-uat.1-amd64.tar.gz
+   sudo docker load -i kiwix-mod-0.1.0-uat.2-amd64.tar.gz
    sudo install -d -m 0755 /DATA/AppData/kiwix-mod-uat/zim
    sudo install -m 0644 fixtures/zimfile.zim /DATA/AppData/kiwix-mod-uat/zim/zimfile.zim
    ```
@@ -51,11 +68,11 @@ The archive and Compose file work offline once transferred to the host.
 
 | Check | Expected result |
 | --- | --- |
-| First visit and OS appearance | In a fresh profile the selector reads **System**. Changing the OS or browser preference changes the library colors. |
+| First visit and OS appearance | In a fresh profile the sun or moon follows the browser. Open the icon to see **System** selected. Changing the OS or browser preference changes the library colors. |
 | Explicit modes and persistence | Select **Dark**, open the fixture from the library, then reload and open another tab. The library and viewer toolbar use Dark. Try Light, then System. Browser back/forward and scroll remain usable. |
 | Search | Search for **Ray** in the viewer. Results follow the viewer's current appearance and links open archived pages. The same search opened directly follows System. |
 | Archive presentation | Compare the article before and after changing the appearance. The viewer controls change and the article keeps its own styling. Repeat with one of your own ZIMs. |
-| Narrow layout and keyboard | Repeat at phone width. Tab to **Appearance**, change it with the keyboard or touch, and check that the focused control remains visible. Check the library filters and viewer suggestions in both palettes. |
+| Narrow layout and keyboard | Repeat at phone width. Tab to the sun/moon picker, change it with the keyboard or touch, and check that the focused control remains visible. Check the library filters and viewer suggestions in both palettes. |
 | No-JS library | Disable JavaScript and open `/nojs`. The library follows System and its basic browse and content links still work. |
 | Offline restart | With the image already loaded, restart the container without internet access. Open the library and read a local archive. |
 
@@ -77,7 +94,7 @@ repository root. The build compiles the pinned libraries and runs the
 ```sh
 docker build --platform linux/amd64 -f docker/Dockerfile \
   --build-arg "SOURCE_REVISION=$(git rev-parse HEAD)" \
-  -t libkiwix-mod:0.1.0-uat.1-amd64 .
+  -t libkiwix-mod:0.1.0-uat.2-amd64 .
 ```
 
 When a build proxy requires its own trusted CA, add

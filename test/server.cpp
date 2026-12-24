@@ -76,7 +76,7 @@ const ResourceCollection resources200Compressible{
   { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/index.css" },
   { STATIC_CONTENT,  "/ROOT%23%3F/skin/index.css?cacheid=75f12061" },
   { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/index.js" },
-  { STATIC_CONTENT,  "/ROOT%23%3F/skin/index.js?cacheid=8dafe789" },
+  { STATIC_CONTENT,  "/ROOT%23%3F/skin/index.js?cacheid=3a0ef070" },
   { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/iso6391To3.js" },
   { STATIC_CONTENT,  "/ROOT%23%3F/skin/iso6391To3.js?cacheid=ecde2bb3" },
   { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/isotope.pkgd.min.js" },
@@ -88,11 +88,11 @@ const ResourceCollection resources200Compressible{
   { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/search_results.css" },
   { STATIC_CONTENT,  "/ROOT%23%3F/skin/search_results.css?cacheid=e13ab13c" },
   { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/taskbar.css" },
-  { STATIC_CONTENT,  "/ROOT%23%3F/skin/taskbar.css?cacheid=8d5cc5ff" },
+  { STATIC_CONTENT,  "/ROOT%23%3F/skin/taskbar.css?cacheid=198a0a64" },
   { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/theme.js" },
   { STATIC_CONTENT,  "/ROOT%23%3F/skin/theme.js?cacheid=bcf280d6" },
   { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/theme.css" },
-  { STATIC_CONTENT,  "/ROOT%23%3F/skin/theme.css?cacheid=9356cdc8" },
+  { STATIC_CONTENT,  "/ROOT%23%3F/skin/theme.css?cacheid=b5cb974a" },
   { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/viewer.js" },
   { STATIC_CONTENT,  "/ROOT%23%3F/skin/viewer.js?cacheid=75b023e0" },
   { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/fonts/Poppins.ttf" },
@@ -128,6 +128,14 @@ const ResourceCollection resources200Compressible{
 };
 
 const ResourceCollection resources200Uncompressible{
+  { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/lucide/moon.svg" },
+  { STATIC_CONTENT,  "/ROOT%23%3F/skin/lucide/moon.svg?cacheid=dc4e0af4" },
+  { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/lucide/sun.svg" },
+  { STATIC_CONTENT,  "/ROOT%23%3F/skin/lucide/sun.svg?cacheid=8d658bf7" },
+  { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/lucide/languages.svg" },
+  { STATIC_CONTENT,  "/ROOT%23%3F/skin/lucide/languages.svg?cacheid=e52068e5" },
+  { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/lucide/rss.svg" },
+  { STATIC_CONTENT,  "/ROOT%23%3F/skin/lucide/rss.svg?cacheid=35738fa3" },
   { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/404.svg" },
   { STATIC_CONTENT,  "/ROOT%23%3F/skin/404.svg?cacheid=b6d648af" },
   { DYNAMIC_CONTENT, "/ROOT%23%3F/skin/500.svg" },
@@ -365,7 +373,7 @@ TEST_F(ServerTest, CacheIdsOfStaticResources)
 R"EXPECTEDRESULT(    <script src="/ROOT%23%3F/skin/theme.js?cacheid=bcf280d6"></script>
       href="/ROOT%23%3F/skin/kiwix.css?cacheid=c5c66086"
       href="/ROOT%23%3F/skin/index.css?cacheid=75f12061"
-    <link rel="stylesheet" href="/ROOT%23%3F/skin/theme.css?cacheid=9356cdc8">
+    <link rel="stylesheet" href="/ROOT%23%3F/skin/theme.css?cacheid=b5cb974a">
     <link rel="apple-touch-icon" sizes="180x180" href="/ROOT%23%3F/skin/favicon/apple-touch-icon.png?cacheid=f86f8df3">
     <link rel="icon" type="image/png" sizes="32x32" href="/ROOT%23%3F/skin/favicon/favicon-32x32.png?cacheid=79ded625">
     <link rel="icon" type="image/png" sizes="16x16" href="/ROOT%23%3F/skin/favicon/favicon-16x16.png?cacheid=a986fedc">
@@ -378,9 +386,7 @@ R"EXPECTEDRESULT(    <script src="/ROOT%23%3F/skin/theme.js?cacheid=bcf280d6"></
     <script type="text/javascript" src="/ROOT%23%3F/skin/languages.js?cacheid=96e6ab18" defer></script>
     <script src="/ROOT%23%3F/skin/isotope.pkgd.min.js?cacheid=2e48d392" defer></script>
     <script src="/ROOT%23%3F/skin/iso6391To3.js?cacheid=ecde2bb3"></script>
-    <script type="text/javascript" src="/ROOT%23%3F/skin/index.js?cacheid=8dafe789" defer></script>
-          <img src="/ROOT%23%3F/skin/feed.svg?cacheid=055b333f"
-          <img src="/ROOT%23%3F/skin/langSelector.svg?cacheid=00b59961"
+    <script type="text/javascript" src="/ROOT%23%3F/skin/index.js?cacheid=3a0ef070" defer></script>
 )EXPECTEDRESULT"
     },
     {
@@ -411,9 +417,9 @@ R"EXPECTEDRESULT(    <script src="./skin/theme.js?cacheid=bcf280d6"></script>
     <link rel="icon" type="image/png" sizes="16x16" href="./skin/favicon/favicon-16x16.png?cacheid=a986fedc">
     <link rel="apple-touch-icon" sizes="180x180" href="./skin/favicon/apple-touch-icon.png?cacheid=f86f8df3">
     <link type="text/css" href="./skin/kiwix.css?cacheid=c5c66086" rel="Stylesheet" />
-    <link type="text/css" href="./skin/taskbar.css?cacheid=8d5cc5ff" rel="Stylesheet" />
+    <link type="text/css" href="./skin/taskbar.css?cacheid=198a0a64" rel="Stylesheet" />
     <link type="text/css" href="./skin/autoComplete/css/autoComplete.css?cacheid=f2d376c4" rel="Stylesheet" />
-    <link rel="stylesheet" href="./skin/theme.css?cacheid=9356cdc8">
+    <link rel="stylesheet" href="./skin/theme.css?cacheid=b5cb974a">
     <link type="text/css" href="./skin/print.css?cacheid=65b1c1d2" media="print" rel="Stylesheet" />
     <script type="text/javascript" src="./skin/polyfills.js?cacheid=a0e0343d"></script>
     <script type="module" src="./skin/i18n.js?cacheid=5a8f5337" defer></script>
@@ -422,7 +428,6 @@ R"EXPECTEDRESULT(    <script src="./skin/theme.js?cacheid=bcf280d6"></script>
     <script type="text/javascript" src="./skin/autoComplete/autoComplete.min.js?cacheid=1191aaaf"></script>
       const blankPageUrl = root + "/skin/blank.html?cacheid=6b1fa032";
           <label for="kiwix_button_show_toggle"><img src="./skin/caret.svg?cacheid=55f025f6" alt=""></label>
-                 src="./skin/langSelector.svg?cacheid=00b59961">
             src="./skin/blank.html?cacheid=6b1fa032" title="ZIM content" width="100%"
 )EXPECTEDRESULT"
     },

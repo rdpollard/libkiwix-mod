@@ -90,15 +90,14 @@
           </div>
         </div>
         <div class="kiwix-header-actions">
-          <a onclick="window.modalUILanguageSelector.show()"
-             alt="Select UI language"
-             aria-label="Select UI language"
-             title="Select UI language">
-            <img id="uiLanguageSelectorButton"
-                 src="./skin/langSelector.svg?KIWIXCACHEID">
-          </a>
-          <label class="kiwix-appearance" hidden>
-            <span data-appearance-message="appearance-label">Appearance</span>
+          <button type="button" class="kiwix-header-action"
+                  onclick="window.modalUILanguageSelector?.show()"
+                  aria-label="Select UI language" title="Select UI language">
+            <span class="kiwix-icon kiwix-icon--languages" aria-hidden="true"></span>
+          </button>
+          <label class="kiwix-header-action kiwix-appearance" hidden>
+            <span class="kiwix-icon kiwix-icon--appearance" aria-hidden="true"></span>
+            <span class="kiwix-appearance-label" data-appearance-message="appearance-label">Appearance</span>
             <select>
               <option value="system" data-appearance-message="appearance-system">System</option>
               <option value="light" data-appearance-message="appearance-light">Light</option>

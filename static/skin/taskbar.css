@@ -88,7 +88,7 @@ label[for="kiwix_button_show_toggle"],
     float: right;
 }
 
-.kiwix #kiwixtoolbar button,
+.kiwix #kiwixtoolbar button:not(.kiwix-header-action),
 .kiwix #kiwixtoolbar input[type="submit"] {
     box-sizing: border-box !important;
     height: 30px !important;

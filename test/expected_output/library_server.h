@@ -70,7 +70,7 @@ ExpectedOutputRegistry::ExpectedOutputRegistry()
   "      href=\"/ROOT%23%3F/skin/index.css?cacheid=75f12061\"\n" \
   "      rel=\"Stylesheet\"\n" \
   "    />\n" \
-  "    <link rel=\"stylesheet\" href=\"/ROOT%23%3F/skin/theme.css?cacheid=9356cdc8\">\n" \
+  "    <link rel=\"stylesheet\" href=\"/ROOT%23%3F/skin/theme.css?cacheid=b5cb974a\">\n" \
   "    <link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/ROOT%23%3F/skin/favicon/apple-touch-icon.png?cacheid=f86f8df3\">\n" \
   "    <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/ROOT%23%3F/skin/favicon/favicon-32x32.png?cacheid=79ded625\">\n" \
   "    <link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"/ROOT%23%3F/skin/favicon/favicon-16x16.png?cacheid=a986fedc\">\n" \

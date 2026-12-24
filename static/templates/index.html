@@ -66,23 +66,18 @@
     </noscript>
     <div class='kiwixNav'>
       <div class="kiwix-header-actions">
-        <a href="{{root}}/catalog/v3/entries?count=-1" id="feedLink">
-          <img src="{{root}}/skin/feed.svg?KIWIXCACHEID"
-               class="feedLogo"
-               id="feedLogo"
-               alt="Library OPDS Feed"
-               aria-label="Library OPDS Feed"
-               title="Library OPDS Feed">
+        <a class="kiwix-header-action" href="{{root}}/catalog/v3/entries?count=-1" id="feedLink"
+           aria-label="Library OPDS Feed" title="Library OPDS Feed">
+          <span class="kiwix-icon kiwix-icon--rss" aria-hidden="true"></span>
         </a>
-        <a onclick="window.modalUILanguageSelector.show()"
-           alt="Select UI language"
-           aria-label="Select UI language"
-           title="Select UI language">
-          <img src="{{root}}/skin/langSelector.svg?KIWIXCACHEID"
-               id="uiLanguageSelectorButton">
-        </a>
-        <label class="kiwix-appearance" hidden>
-          <span data-appearance-message="appearance-label">Appearance</span>
+        <button type="button" class="kiwix-header-action"
+                onclick="window.modalUILanguageSelector?.show()"
+                aria-label="Select UI language" title="Select UI language">
+          <span class="kiwix-icon kiwix-icon--languages" aria-hidden="true"></span>
+        </button>
+        <label class="kiwix-header-action kiwix-appearance" hidden>
+          <span class="kiwix-icon kiwix-icon--appearance" aria-hidden="true"></span>
+          <span class="kiwix-appearance-label" data-appearance-message="appearance-label">Appearance</span>
           <select>
             <option value="system" data-appearance-message="appearance-system">System</option>
             <option value="light" data-appearance-message="appearance-light">Light</option>

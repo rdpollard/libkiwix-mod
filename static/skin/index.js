@@ -698,10 +698,17 @@
     window.addEventListener('hashchange', () => resetAndFilter());
 
     function setFeedToolTip() {
-        const feedLogoElem = document.getElementById('feedLogo');
-        const libraryOpdsFeedHint = opdsFeedHintByParams();
-        for (const attr of ["alt", "aria-label", "title"] ) {
-            feedLogoElem.setAttribute(attr, libraryOpdsFeedHint);
+        const hint = opdsFeedHintByParams();
+        const feedLink = document.getElementById('feedLink');
+        feedLink.setAttribute('aria-label', hint);
+        feedLink.title = hint;
+
+        // Custom indexes can still use the original image.
+        const feedLogo = document.getElementById('feedLogo');
+        if (feedLogo) {
+            feedLogo.alt = hint;
+            feedLogo.title = hint;
+            feedLogo.setAttribute('aria-label', hint);
         }
     }
 

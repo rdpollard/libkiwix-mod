@@ -53,6 +53,8 @@ RUN --network=none --mount=type=bind,source=.,target=/src \
     cp /src/COPYING /runtime/usr/share/licenses/kiwix/libkiwix.txt; \
     cp kiwix-tools/COPYING /runtime/usr/share/licenses/kiwix/kiwix-tools.txt; \
     cp libzim/COPYING /runtime/usr/share/licenses/kiwix/libzim.txt; \
+    cp /src/static/skin/lucide/LICENSE /runtime/usr/share/licenses/kiwix/lucide.txt; \
+    cp /src/static/skin/lucide/FEATHER-LICENSE /runtime/usr/share/licenses/kiwix/feather.txt; \
     rm -rf libzim kiwix-tools /opt/kiwix
 
 FROM ${DEBIAN_BASE} AS runtime

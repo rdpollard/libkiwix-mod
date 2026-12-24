@@ -6,6 +6,10 @@ skin/500.svg
 skin/blocklink.svg
 skin/feed.svg
 skin/langSelector.svg
+skin/lucide/rss.svg
+skin/lucide/languages.svg
+skin/lucide/sun.svg
+skin/lucide/moon.svg
 skin/download.svg
 skin/download-white.svg
 skin/copy.svg

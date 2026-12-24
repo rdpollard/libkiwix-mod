@@ -1,7 +1,7 @@
 name: kiwix-mod-uat
 services:
   kiwix:
-    image: libkiwix-mod:0.1.0-uat.1-amd64
+    image: libkiwix-mod:0.1.0-uat.2-amd64
     platform: linux/amd64
     pull_policy: never
     ports:
